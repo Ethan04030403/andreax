@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Hola Andreaaa!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      font-family: 'Nunito', sans-serif;
+      color: #2f1d1d;
+      /* Textura de papel claro tipo arrugado/artesanal */
+      background-color: #f4f3ef;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(226, 219, 213, 0.75) 0%, transparent 50%),
+        repeating-linear-gradient(
+          28deg,
+          rgba(0, 0, 0, 0.022) 0px,
+          rgba(0, 0, 0, 0.022) 2px,
+          transparent 2px,
+          transparent 11px
+        ),
+        repeating-linear-gradient(
+          -42deg,
+          rgba(0, 0, 0, 0.018) 0px,
+          rgba(0, 0, 0, 0.018) 2px,
+          transparent 2px,
+          transparent 14px
+        );
+      overflow-x: hidden;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 760px;
+      text-align: center;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pantalla {
+      display: none;
+    }
+
+    .pantalla.activa {
+      display: block;
+    }
+
+    .ilustracion {
+      width: 190px;
+      height: 155px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ilustracion svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .titulo-principal {
+      font-size: clamp(2.1rem, 5.2vw, 3.2rem);
+      font-weight: 900;
+      color: #cf3627;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .titulo-cursiva {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(2.4rem, 5.5vw, 3.5rem);
+      font-weight: 700;
+      color: #c73224;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .subtitulo {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.45rem, 3.2vw, 1.95rem);
+      font-weight: 600;
+      color: #3a2727;
+      margin-bottom: 22px;
+    }
+
+    .botones {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn-rojo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: none;
+      background-color: #e84b3c;
+      color: #ffffff;
+      font-size: 1.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(232, 75, 60, 0.25);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-rojo:hover {
+      transform: scale(1.07);
+      background-color: #d43c2d;
+    }
+
+    .btn-rojo:active {
+      transform: scale(0.95);
+    }
+
+    /* Pantalla de flores */
+    .ramo-wrapper {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      transition: transform 0.22s ease;
+    }
+
+    .ramo-wrapper:hover {
+      transform: scale(1.05);
+    }
+
+    .ramo-svg {
+      width: 210px;
+      height: 220px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .corazon-pequeno {
+      position: absolute;
+      right: 14px;
+      bottom: 34px;
+      font-size: 1rem;
+      color: #e03c2c;
+      animation: latido 1.3s infinite ease-in-out;
+    }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    /* Pantalla de carta e invitación */
+    .carta {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    .carta h2 {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(2.4rem, 5.2vw, 3.3rem);
+      font-weight: 700;
+      color: #c73224;
+      margin-bottom: 18px;
+    }
+
+    .carta p {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+      font-weight: 600;
+      line-height: 1.45;
+      color: #2f1d1d;
+      margin-bottom: 24px;
+    }
+
+    .apartado-invitacion {
+      margin-top: 8px;
+      margin-bottom: 26px;
+    }
+
+    .acciones-invitacion {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-opcion {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-no-gracias {
+      background-color: #e4ded8;
+      color: #4a3535;
+    }
+
+    .btn-no-gracias:hover {
+      background-color: #d6cec6;
+      transform: scale(1.04);
+    }
+
+    .btn-si {
+      background-color: #e84b3c;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(232, 75, 60, 0.25);
+    }
+
+    .btn-si:hover {
+      background-color: #d43c2d;
+      transform: scale(1.06);
+    }
+
+    .respuesta-final {
+      display: none;
+      margin-top: 12px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .respuesta-final.visible {
+      display: block;
+    }
+
+    .respuesta-final p {
+      margin-top: 8px;
+      margin-bottom: 18px;
+      color: #2f1d1d;
+    }
+
+    .btn-inicio {
+      background: transparent;
+      border: none;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #cf3627;
+      cursor: pointer;
+      padding: 6px 14px;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-inicio:hover {
+      transform: translateY(-2px);
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+
+    <!-- 1. PANTALLA INICIAL -->
+    <section id="inicio" class="pantalla activa">
+      <div class="ilustracion">
+        <svg viewBox="0 0 220 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M56 42C56 35 66 32 70 39C74 32 84 35 84 42C84 51 70 58 70 58C70 58 56 51 56 42Z" fill="#f7b5c4"/>
+          <polygon points="154,28 158,38 169,39 161,46 164,57 154,51 144,57 147,46 139,39 150,38" fill="#a8cbf8"/>
+          <circle cx="169" cy="68" r="8" fill="#f6c79c"/>
+          <circle cx="52" cy="76" r="7" fill="#d9c6f0"/>
+
+          <path d="M74 74L68 46L94 62Z" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M146 74L152 46L126 62Z" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="64" y="60" width="92" height="68" rx="28" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2"/>
+
+          <rect x="92" y="114" width="14" height="22" rx="7" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2"/>
+          <rect x="114" y="114" width="14" height="22" rx="7" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2"/>
+
+          <circle cx="91" cy="92" r="4.5" fill="#2f1d1d"/>
+          <circle cx="129" cy="92" r="4.5" fill="#2f1d1d"/>
+          <ellipse cx="80" cy="100" rx="6.5" ry="4" fill="#f7b5c4" opacity="0.85"/>
+          <ellipse cx="140" cy="100" rx="6.5" ry="4" fill="#f7b5c4" opacity="0.85"/>
+          <path d="M103 97C103 102 110 102 110 96C110 102 117 102 117 97" stroke="#2f1d1d" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1 class="titulo-principal">¡HOLA ANDREAAA!</h1>
+      <p class="subtitulo">¿Quieres ver tu regalo?</p>
+
+      <div class="botones">
+        <button class="btn-rojo" onclick="mostrarPantalla('no')" aria-label="No">✕</button>
+        <button class="btn-rojo" onclick="mostrarPantalla('flores')" aria-label="Sí">✓</button>
+      </div>
+    </section>
+
+    <!-- 2. PANTALLA AL PULSAR X -->
+    <section id="no" class="pantalla">
+      <div class="ilustracion">
+        <svg viewBox="0 0 220 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M74 74L68 46L94 62Z" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M146 74L152 46L126 62Z" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="64" y="60" width="92" height="68" rx="28" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2"/>
+
+          <rect x="78" y="78" width="22" height="30" rx="10" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2"/>
+          <rect x="120" y="78" width="22" height="30" rx="10" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2"/>
+
+          <path d="M68 84C54 94 52 114 60 126" stroke="#4da3ff" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M74 88C63 97 61 113 67 124" stroke="#7cc0ff" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M152 84C166 94 168 114 160 126" stroke="#4da3ff" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M146 88C157 97 159 113 153 124" stroke="#7cc0ff" stroke-width="3.5" stroke-linecap="round"/>
+
+          <path d="M104 105Q110 99 116 105" stroke="#2f1d1d" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1 class="titulo-principal">AW POR FAVOR?</h1>
+      <p class="subtitulo">preparé este regalo para ti</p>
+
+      <div class="botones">
+        <button class="btn-rojo" onclick="mostrarPantalla('inicio')" aria-label="Volver">←</button>
+      </div>
+    </section>
+
+    <!-- 3. PANTALLA DE FLORES -->
+    <section id="flores" class="pantalla">
+      <h1 class="titulo-cursiva">Flores para ti</h1>
+      <p class="subtitulo">Haz clic en el ramo para ver la sorpresa</p>
+
+      <button class="ramo-wrapper" onclick="mostrarPantalla('carta')" aria-label="Ver carta">
+        <svg class="ramo-svg" viewBox="0 0 220 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M110 118L88 164M110 118L102 164M110 118L118 164M110 118L132 164" stroke="#3f7d4c" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="80" cy="144" rx="15" ry="7" transform="rotate(-25 80 144)" fill="#589e66"/>
+          <ellipse cx="140" cy="144" rx="15" ry="7" transform="rotate(25 140 144)" fill="#589e66"/>
+
+          <path d="M84 158H136L143 198C144 204 139 208 133 208H87C81 208 76 204 77 198L84 158Z" fill="#d9e8ef" stroke="#4f6773" stroke-width="2.5"/>
+          <path d="M114 166C122 174 124 188 118 198" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+          <ellipse cx="110" cy="158" rx="28" ry="6" fill="#edf5f8" stroke="#4f6773" stroke-width="2.5"/>
+
+          <path d="M68 88C68 74 96 74 96 88C96 102 82 108 82 108C82 108 68 102 68 88Z" fill="#d9383a"/>
+          <path d="M124 88C124 74 152 74 152 88C152 102 138 108 138 108C138 108 124 102 124 88Z" fill="#e24c4e"/>
+          <path d="M96 66C96 50 124 50 124 66C124 82 110 90 110 90C110 90 96 82 96 66Z" fill="#c7282b"/>
+          <path d="M84 104C84 90 108 90 108 104C108 116 96 122 96 122C96 122 84 116 84 104Z" fill="#eb5e60"/>
+          <path d="M112 104C112 90 136 90 136 104C136 116 124 122 124 122C124 122 112 116 112 104Z" fill="#d9383a"/>
+        </svg>
+        <span class="corazon-pequeno">♥</span>
+      </button>
+    </section>
+
+    <!-- 4. PANTALLA DE CARTA E INVITACIÓN -->
+    <section id="carta" class="pantalla">
+      <article class="carta">
+        <h2>Te gustaría</h2>
+        <p>
+          Hoooolaaaa, Andrea! Sabes, me agrada mucho hablar contigo porque eres súper buena persona y, la verdad, me pareces muy linda. ¿Te gustaría que salgamos por un café o al cine, algo tranqui?
+        </p>
+
+        <div class="apartado-invitacion">
+          <div id="acciones-invitacion" class="acciones-invitacion">
+            <button id="btn-no-gracias" class="btn-opcion btn-no-gracias" onclick="pulsarNoGracias()">
+              no gracias
+            </button>
+            <button id="btn-si-invitacion" class="btn-opcion btn-si" onclick="pulsarSiInvitacion()">
+              Siiiiii
+            </button>
+          </div>
+
+          <div id="respuesta-final" class="respuesta-final">
+            <div class="ilustracion">
+              <svg viewBox="0 0 220 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Corazones de alegría -->
+                <path d="M52 38C52 31 62 28 66 35C70 28 80 31 80 38C80 47 66 54 66 54C66 54 52 47 52 38Z" fill="#e84b3c"/>
+                <path d="M148 32C148 26 156 23 160 29C164 23 172 26 172 32C172 40 160 46 160 46C160 46 148 40 148 32Z" fill="#f7b5c4"/>
+
+                <!-- Orejas y cabeza de gatito contento -->
+                <path d="M74 74L68 46L94 62Z" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M146 74L152 46L126 62Z" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2" stroke-linejoin="round"/>
+                <rect x="64" y="60" width="92" height="68" rx="28" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2"/>
+
+                <!-- Patitas arriba celebrando -->
+                <rect x="52" y="74" width="14" height="22" rx="7" transform="rotate(-20 52 74)" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2"/>
+                <rect x="154" y="70" width="14" height="22" rx="7" transform="rotate(20 154 70)" fill="#ffffff" stroke="#2f1d1d" stroke-width="3.2"/>
+
+                <!-- Ojitos felices en arco -->
+                <path d="M84 92Q91 84 98 92" stroke="#2f1d1d" stroke-width="3" stroke-linecap="round"/>
+                <path d="M122 92Q129 84 136 92" stroke="#2f1d1d" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Chapitas y sonrisa abierta -->
+                <ellipse cx="79" cy="100" rx="6.5" ry="4" fill="#f7b5c4" opacity="0.9"/>
+                <ellipse cx="141" cy="100" rx="6.5" ry="4" fill="#f7b5c4" opacity="0.9"/>
+                <path d="M98 99C98 111 122 111 122 99Z" fill="#e84b3c" stroke="#2f1d1d" stroke-width="2.6" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p id="texto-respuesta-final"></p>
+          </div>
+        </div>
+
+        <button class="btn-inicio" onclick="reiniciarTodo()">INICIO</button>
+      </article>
+    </section>
+
+  </main>
+
+  <script>
+    let rechazoPulsado = false;
+
+    function mostrarPantalla(id) {
+      document.querySelectorAll('.pantalla').forEach((sec) => {
+        sec.classList.remove('activa');
+      });
+      const seleccionada = document.getElementById(id);
+      if (seleccionada) {
+        seleccionada.classList.add('activa');
+      }
+    }
+
+    function pulsarNoGracias() {
+      rechazoPulsado = true;
+      const btnNo = document.getElementById('btn-no-gracias');
+      const btnSi = document.getElementById('btn-si-invitacion');
+
+      btnNo.style.display = 'none';
+      btnSi.textContent = 'je je no tienes otra opcion';
+    }
+
+    function pulsarSiInvitacion() {
+      const acciones = document.getElementById('acciones-invitacion');
+      const respuestaFinal = document.getElementById('respuesta-final');
+      const textoFinal = document.getElementById('texto-respuesta-final');
+
+      const mensajeBase = 'yo sabia que si querias... toma una captura para confirmar la invitacion y compartemela';
+      textoFinal.textContent = rechazoPulsado
+        ? `${mensajeBase}, Gracias por aceptar a la primera`
+        : mensajeBase;
+
+      acciones.style.display = 'none';
+      respuestaFinal.classList.add('visible');
+    }
+
+    function reiniciarTodo() {
+      rechazoPulsado = false;
+      const btnNo = document.getElementById('btn-no-gracias');
+      const btnSi = document.getElementById('btn-si-invitacion');
+      const acciones = document.getElementById('acciones-invitacion');
+      const respuestaFinal = document.getElementById('respuesta-final');
+      const textoFinal = document.getElementById('texto-respuesta-final');
+
+      btnNo.style.display = '';
+      btnSi.textContent = 'Siiiiii';
+      acciones.style.display = 'flex';
+      respuestaFinal.classList.remove('visible');
+      textoFinal.textContent = '';
+
+      mostrarPantalla('inicio');
+    }
+  </script>
+</body>
+</html>
